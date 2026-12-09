@@ -1,0 +1,16 @@
+# kutils
+
+Rust utilities shared by Kamino's Solana programs.
+
+- [`pod-types`](./crates/pod-types/): `PodU128`, a `u128` stored as `[u8; 16]`, so zero-copy accounts have the same layout on SBF and on hosts. The type Kamino's programs store their `u128` account fields as.
+- [`kmsg`](./crates/kmsg/): `kmsg!` and `kmsg_sized!`, program log lines formatted into a stack buffer instead of `msg!`'s heap `String`.
+
+## Usage
+
+Add the crates as git dependencies, pinned to a commit:
+
+```toml
+[dependencies]
+pod-types = { git = "https://github.com/Kamino-Finance/kutils.git", rev = "<commit>" }
+kmsg = { git = "https://github.com/Kamino-Finance/kutils.git", rev = "<commit>" }
+```
