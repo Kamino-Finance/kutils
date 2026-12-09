@@ -1,0 +1,17 @@
+[workspace]
+members = ["crates/pod-types", "crates/kmsg"]
+resolver = "2"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+overflow-checks = true
+
+[workspace.dependencies]
+# Logging
+# Default features: its `std` feature makes `sol_log` print off-chain (tests, tools); on SBF it is
+# the log syscall either way.
+solana-msg = "3.1"
+
+# Local crates
+pod-types = { path = "crates/pod-types" }
