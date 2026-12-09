@@ -6,6 +6,7 @@ license = "BUSL-1.1"
 description = "Pod-safe numeric types for Solana programs (bytemuck-compatible)"
 repository = "https://github.com/Kamino-Finance/kutils"
 keywords = ["solana", "bytemuck", "pod", "zero-copy"]
+publish = false
 
 [features]
 default = []
