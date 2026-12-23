@@ -12,8 +12,24 @@
 //!
 //! `sol_log` is reached through `$crate::__private` (from `solana-msg`, the crate
 //! `solana_program::log` re-exports it from), so the macros work from another crate.
+//!
+//! With the `fit-check` feature (for tests on the host), `assert_fits` checks that a line fits
+//! its buffer, formatted as kmsg does:
+//!
+//! ```ignore
+//! kmsg::assert_fits::<512>(format_args!("{:?}", worst_case_metadata));
+//! // For a plain `kmsg!` call:
+//! kmsg::assert_fits::<{ kmsg::DEFAULT_LINE_LEN }>(format_args!("tk {}", token));
+//! ```
+//!
+//! It checks the arguments a test gives it, not every log call.
 
 use core::fmt::{self, Write};
+
+#[cfg(all(feature = "fit-check", not(target_os = "solana")))]
+mod fit_check;
+#[cfg(all(feature = "fit-check", not(target_os = "solana")))]
+pub use fit_check::assert_fits;
 
 #[doc(hidden)]
 pub mod __private {

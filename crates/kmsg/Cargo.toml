@@ -1,6 +1,6 @@
 [package]
 name = "kmsg"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 license = "BUSL-1.1"
 description = "Program log lines formatted on the stack, not on the heap"
@@ -8,5 +8,12 @@ repository = "https://github.com/Kamino-Finance/kutils"
 keywords = ["solana", "log", "msg", "no-heap"]
 publish = false
 
+[features]
+# `assert_fits`, for tests on the host: checks that a log line fits its buffer.
+fit-check = []
+
 [dependencies]
 solana-msg = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
