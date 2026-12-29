@@ -8,10 +8,10 @@ Rust utilities shared by Kamino's Solana programs.
 
 ## Usage
 
-Add the crates as git dependencies, pinned to a commit:
+Add the crates as git dependencies, pinned to a release tag:
 
 ```toml
 [dependencies]
-pod-types = { git = "https://github.com/Kamino-Finance/kutils.git", rev = "<commit>" }
-kmsg = { git = "https://github.com/Kamino-Finance/kutils.git", rev = "<commit>" }
+pod-types = { git = "https://github.com/Kamino-Finance/kutils.git", tag = "pod-types-v0.3.0" }
+kmsg = { git = "https://github.com/Kamino-Finance/kutils.git", tag = "kmsg-v0.2.1" }
 ```

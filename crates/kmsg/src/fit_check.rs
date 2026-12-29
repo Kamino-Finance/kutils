@@ -2,7 +2,7 @@
 
 use std::fmt::{self, Write};
 
-use crate::Line;
+use crate::{text, Line};
 
 /// Formats `args` as [`log_formatted::<N>`](crate::log_formatted) does, with the same writer, and
 /// returns the line's length in bytes. Panics, with `N` and the line formatted again (its text and
@@ -28,12 +28,12 @@ use crate::Line;
 pub fn assert_fits<const N: usize>(args: fmt::Arguments<'_>) -> usize {
     let mut buffer = [0u8; N];
     let mut line = Line {
-        bytes: &mut buffer,
-        len: 0,
+        rest: &mut buffer,
         cut: false,
     };
     let formatted = line.write_fmt(args);
-    if line.cut {
+    let (len, cut) = (N - line.rest.len(), line.cut);
+    if cut {
         let mut whole = String::new();
         let formatted_whole = whole.write_fmt(args);
         assert!(
@@ -53,8 +53,8 @@ pub fn assert_fits<const N: usize>(args: fmt::Arguments<'_>) -> usize {
     assert!(
         formatted.is_ok(),
         "formatting the line failed after {} bytes: {}",
-        line.len,
-        line.text()
+        len,
+        text(&buffer, len)
     );
-    line.len
+    len
 }
